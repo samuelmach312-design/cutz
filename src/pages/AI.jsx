@@ -35,7 +35,7 @@ export default function AI(){
     if(/booking/.test(s)) return `Total bookings ni ${bookings.length}, leo ${todayBookings.length}.`
     if(/(best|top|bora)/.test(s)&&/(stylist|barber|staff|mfanyakazi)/.test(s)){const g=group('stylist');return g.length?`Best staff ni ${g[0][0]}, sales Ksh ${g[0][1].toLocaleString()}.`:'Bado hakuna staff data. Weka staff name kwa booking.'}
     if(/(best|top|bora|popular)/.test(s)&&/(service|huduma)/.test(s)){const g=group('service');return g.length?`Best service ni ${g[0][0]}, sales Ksh ${g[0][1].toLocaleString()}.`:'Bado hakuna booking.'}
-    if(/(unpaid|deni|balance|hawajalipa|not paid)/.test(s)) return unpaid.length?`Kuna booking ${unpaid.length} hazijalipwa full, balance Ksh ${unpaidTotal.toLocaleString()}. Angalia Payments page.`:'Hakuna deni. Booking zote zimelipwa.'
+    if(/(unpaid|deni|balance|hajalipa|hawajalipa|not paid)/.test(s)) return unpaid.length?`Kuna booking ${unpaid.length} hazijalipwa full, balance Ksh ${unpaidTotal.toLocaleString()}. Angalia Payments page.`:'Hakuna deni. Booking zote zimelipwa.'
     if(/(client|wateja|customers)/.test(s)) return `Uko na client ${clients.length}.`
     if(/(commission|mshahara|salary)/.test(s)){const g=group('stylist');const rate=parseInt(localStorage.getItem('cutz_commission')||'40');return g.length?g.map(([n,v])=>`${n}: Ksh ${Math.round(v*rate/100).toLocaleString()} (${rate}%)`).join('\n'):'Bado hakuna commission data.'}
     if(/^(hi|hello|sasa|niaje|habari)/.test(s)) return 'Sasa! Uliza: Nime-make pesa ngapi leo? / Niko na booking ngapi leo? / Who is my best stylist?'
@@ -61,7 +61,7 @@ export default function AI(){
       clearTimeout(timer)
       const data=await res.json()
       const text=data?.candidates?.[0]?.content?.parts?.[0]?.text
-      setChat(prev=>[...prev,{role:'ai',text:text||'AI iko busy kidogo, jaribu tena. Maswali ya pesa/booking najibu instant.'}])
+      setChat(prev=>[...prev,{role:'ai',text:text||('Gemini error: '+(data?.error?.message||JSON.stringify(data).slice(0,200)))}])
     }catch(err){
       setChat(prev=>[...prev,{role:'ai',text:'AI imechelewa. Jaribu tena, ama uliza pesa/booking/best stylist, hizo najibu instant bila internet ya AI.'}])
     }
@@ -86,3 +86,4 @@ export default function AI(){
     </form>
   </div>
 }
+
