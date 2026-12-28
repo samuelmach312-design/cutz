@@ -54,7 +54,7 @@ export default function AI(){
       const apiKey=import.meta.env.VITE_GEMINI_API_KEY
       if(!apiKey) throw new Error('Gemini key missing')
       const controller=new AbortController(); const timer=setTimeout(()=>controller.abort(),20000)
-      const res=await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-lite:generateContent?key=${apiKey}`,{
+      const res=await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent?key=${apiKey}`,{
         method:'POST',headers:{'Content-Type':'application/json'},signal:controller.signal,
         body:JSON.stringify({contents:[{parts:[{text:`You are Cutz AI for Kenyan salons and barbershops. Answer in same language as user: English, Kiswahili or Sheng. Short, practical, max 120 words. Data: ${summary}. Question: ${userQ}`}]}],generationConfig:{maxOutputTokens:300,temperature:0.7}})
       })
@@ -86,4 +86,5 @@ export default function AI(){
     </form>
   </div>
 }
+
 
