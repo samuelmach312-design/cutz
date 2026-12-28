@@ -53,13 +53,20 @@ export default function AI(){
       const summary=`Bookings ${bookings.length}, today ${bookings.filter(b=>b.booking_date===today).length}, total sales Ksh ${payments.reduce((s,p)=>s+(Number(p.amount)||0),0)}, clients ${clients.length}`
       const apiKey=import.meta.env.VITE_GEMINI_API_KEY
       if(!apiKey) throw new Error('Gemini key missing')
-      const controller=new AbortController(); const timer=setTimeout(()=>controller.abort(),20000)
-      const res=await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent?key=${apiKey}`,{
-        method:'POST',headers:{'Content-Type':'application/json'},signal:controller.signal,
-        body:JSON.stringify({contents:[{parts:[{text:`You are Cutz AI for Kenyan salons and barbershops. Answer in same language as user: English, Kiswahili or Sheng. Short, practical, max 120 words. Data: ${summary}. Question: ${userQ}`}]}],generationConfig:{maxOutputTokens:300,temperature:0.7}})
-      })
-      clearTimeout(timer)
-      const data=await res.json()
+      const models=['gemini-3.5-flash-lite','gemini-flash-latest','gemini-3.8-flash']
+      let data=null
+      for(const model of models){
+        const controller=new AbortController(); const timer=setTimeout(()=>controller.abort(),20000)
+        try{
+          const res=await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${apiKey}`,{
+            method:'POST',headers:{'Content-Type':'application/json'},signal:controller.signal,
+            body:JSON.stringify({contents:[{parts:[{text:`You are Cutz AI for Kenyan salons and barbershops. Answer in same language as user: English, Kiswahili or Sheng. Short, practical, max 120 words. Data: ${summary}. Question: ${userQ}`}]}],generationConfig:{maxOutputTokens:300,temperature:0.7}})
+          })
+          data=await res.json()
+          if(data?.candidates?.[0]?.content?.parts?.[0]?.text) break
+        }catch(e){ data={error:{message:e.message}} }
+        clearTimeout(timer)
+      }
       const text=data?.candidates?.[0]?.content?.parts?.[0]?.text
       setChat(prev=>[...prev,{role:'ai',text:text||('Gemini error: '+(data?.error?.message||JSON.stringify(data).slice(0,200)))}])
     }catch(err){
@@ -86,5 +93,6 @@ export default function AI(){
     </form>
   </div>
 }
+
 
 
