@@ -1,35 +1,57 @@
-import { Link } from 'react-router-dom'
-export default function Landing() {
-  return (
-    <div style={{ maxWidth: 900, margin: '0 auto', padding: 20 }}>
-      <div style={{ textAlign: 'center', padding: '50px 20px 30px' }}>
-        <div style={{ width: 80, height: 80, background: '#ec4899', borderRadius: 20, display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: 40, fontWeight: 800, color: 'white', margin: '0 auto 20px', boxShadow: '0 10px 30px rgba(236,72,153,0.3)' }}>S</div>
-        <h1 style={{ fontSize: 38, fontWeight: 800, lineHeight: 1.2 }}>Run Your Salon<br />From Your Phone 📱</h1>
-        <p style={{ color: '#64748b', margin: '16px auto 24px', maxWidth: 520, fontSize: 17 }}>Bookings, clients, sales & staff for salons & barbershops in Kenya. No more lost bookings in WhatsApp chats. No more notebook.</p>
-        <p style={{ display: 'inline-block', background: '#fdf2f8', color: '#ec4899', padding: '8px 16px', borderRadius: 20, fontWeight: 700, fontSize: 14, marginBottom: 16 }}>✨ NEW: 🤖 AI Assistant - Ask "How much did I make today?"</p>
-        <br />
-        <Link to="/login" style={{ display: 'inline-block', padding: '16px 32px', background: '#ec4899', color: 'white', borderRadius: 12, fontWeight: 800, textDecoration: 'none', fontSize: 16 }}>Start Free Trial - 30 Days Free →</Link>
-        <p style={{ marginTop: 12, fontSize: 13, color: '#94a3b8' }}>No card needed • Pay with M-Pesa Till 6880156</p>
-      </div>
+﻿import { Link } from 'react-router-dom'
+import { Scissors, CalendarDays, MessageCircle, Bot, Percent, Banknote, Users, Check } from 'lucide-react'
+import Footer from '../components/Footer'
 
-      <h2 style={{ textAlign: 'center', margin: '30px 0 20px' }}>Why Salons Choose SalonFlow</h2>
-      <div style={{ display: 'flex', gap: 16, flexWrap: 'wrap' }}>
-        <div className="card" style={{ flex: 1, minWidth: 240 }}><h3>💬 WhatsApp Reminders</h3><p style={{ color: '#64748b', marginTop: 8, fontSize: 14 }}>One tap sends reminder to client. Fewer no-shows, more money.</p></div>
-        <div className="card" style={{ flex: 1, minWidth: 240 }}><h3>🤖 AI Assistant</h3><p style={{ color: '#64748b', marginTop: 8, fontSize: 14 }}>Ask your business anything - sales, best stylist, best client. AI answers from your real data.</p></div>
-        <div className="card" style={{ flex: 1, minWidth: 240 }}><h3>💈 Stylist Commission</h3><p style={{ color: '#64748b', marginTop: 8, fontSize: 14 }}>Owner sets % - see exactly what each stylist earned. Pay staff in minutes.</p></div>
-      </div>
-
-      <h2 style={{ textAlign: 'center', margin: '30px 0 20px' }}>Pricing - M-Pesa Till 6880156</h2>
-      <div style={{ display: 'flex', gap: 16, flexWrap: 'wrap' }}>
-        <div className="card" style={{ flex: 1, minWidth: 240, textAlign: 'center' }}><h3>Starter</h3><p style={{ fontSize: 28, fontWeight: 800, margin: '10px 0' }}>Ksh 999<span style={{ fontSize: 14, color: '#64748b' }}>/mo</span></p><p style={{ color: '#64748b', fontSize: 14 }}>1 Salon • 50 Clients • Bookings + Payments</p></div>
-        <div className="card" style={{ flex: 1, minWidth: 240, textAlign: 'center', border: '2px solid #ec4899' }}><h3>Growth ⭐ Most Popular</h3><p style={{ fontSize: 28, fontWeight: 800, margin: '10px 0' }}>Ksh 1,999<span style={{ fontSize: 14, color: '#64748b' }}>/mo</span></p><p style={{ color: '#64748b', fontSize: 14 }}>Unlimited Clients • AI Assistant • WhatsApp Reminders</p></div>
-        <div className="card" style={{ flex: 1, minWidth: 240, textAlign: 'center' }}><h3>Pro</h3><p style={{ fontSize: 28, fontWeight: 800, margin: '10px 0' }}>Ksh 3,999<span style={{ fontSize: 14, color: '#64748b' }}>/mo</span></p><p style={{ color: '#64748b', fontSize: 14 }}>Multi-branch • Staff Commission • Priority Support</p></div>
-      </div>
-
-      <div style={{ textAlign: 'center', margin: '30px 0' }}>
-        <a href="https://wa.me/254748440035?text=Hi, I want SalonFlow for my salon" target="_blank" rel="noreferrer" style={{ display: 'inline-block', padding: '14px 28px', background: '#25D366', color: 'white', borderRadius: 12, fontWeight: 800, textDecoration: 'none' }}>💬 WhatsApp Us: 0748440035</a>
-        <p style={{ color: '#94a3b8', fontSize: 13, marginTop: 12 }}>Built in Kenya • For Kenyan Salons & Barbershops</p>
+export default function Landing(){
+  const features=[
+    [CalendarDays,'Bookings','Today, upcoming, staff, service and price in one place. No notebook, no lost 【entity-WhatsApp¦canonical_name=WhatsApp】 bookings.'],
+    [MessageCircle,'【entity-WhatsApp¦canonical_name=WhatsApp】 Reminders','One tap reminder to client. Fewer no-shows.'],
+    [Banknote,'Payments','Record cash or M-Pesa, see unpaid balances instantly.'],
+    [Percent,'Staff Commission','Owner sets %. See what each barber or stylist earned.'],
+    [Users,'Clients','Visits, last visit, phone and 【entity-WhatsApp¦canonical_name=WhatsApp】 in one tap.'],
+    [Bot,'AI Assistant','Ask in English, Kiswahili or Sheng: Nime-make pesa ngapi leo?'],
+  ]
+  return <div>
+    <div style={{minHeight:'88vh',backgroundImage:'linear-gradient(90deg,rgba(0,0,0,.88),rgba(0,0,0,.45)),url(https://images.unsplash.com/photo-1560066984-138dadb4c035?w=1600&auto=format&fit=crop)',backgroundSize:'cover',backgroundPosition:'center',color:'white',display:'flex',alignItems:'center'}}>
+      <div style={{maxWidth:1100,margin:'0 auto',padding:'36px 22px',width:'100%'}}>
+        <div style={{display:'flex',alignItems:'center',gap:12}}>
+          <span style={{background:'linear-gradient(135deg,#f59e0b,#b45309)',color:'#111827',width:48,height:48,borderRadius:14,display:'flex',alignItems:'center',justifyContent:'center'}}><Scissors size={27}/></span>
+          <span><b style={{fontSize:24,letterSpacing:1}}>CUTZ</b><br/><span style={{color:'#fbbf24',fontSize:13,fontWeight:700}}>Salon & Barbershop</span></span>
+        </div>
+        <h1 style={{fontSize:'clamp(38px,7vw,64px)',lineHeight:1.05,maxWidth:720,margin:'54px 0 16px'}}>Run your salon or barbershop from your phone.</h1>
+        <p style={{fontSize:18,color:'#e5e7eb',maxWidth:620,lineHeight:1.6}}>Bookings, clients, payments, staff commission and reports for Kenyan salons and barbershops.</p>
+        <div style={{display:'flex',gap:12,flexWrap:'wrap',marginTop:26}}>
+          <Link to="/login" style={{background:'#f59e0b',color:'#111827',padding:'16px 26px',borderRadius:14,fontWeight:900,textDecoration:'none'}}>Start Free Trial</Link>
+          <a href="https://wa.me/254748440035?text=Hi,%20I%20want%20Cutz%20for%20my%20salon/barbershop" target="_blank" rel="noreferrer" style={{background:'#25D366',color:'white',padding:'16px 26px',borderRadius:14,fontWeight:900,textDecoration:'none',display:'flex',gap:8,alignItems:'center'}}><MessageCircle size={19}/> 【entity-WhatsApp¦canonical_name=WhatsApp】 0748440035</a>
+        </div>
+        <p style={{color:'#d1d5db',fontSize:14}}>No card needed · Pay with M-Pesa Till 6880156</p>
       </div>
     </div>
-  )
+
+    <div style={{maxWidth:1100,margin:'0 auto',padding:'34px 18px'}}>
+      <h2 style={{textAlign:'center',fontSize:30}}>Why Salons & Barbershops Choose Cutz</h2>
+      <div style={{display:'flex',gap:16,flexWrap:'wrap',marginTop:20}}>
+        {features.map(([Icon,title,text])=><div key={title} className="card" style={{flex:1,minWidth:260}}>
+          <Icon color="#f59e0b" size={28}/><h3>{title}</h3><p style={{color:'#64748b',lineHeight:1.6}}>{text}</p>
+        </div>)}
+      </div>
+
+      <div style={{display:'flex',gap:16,flexWrap:'wrap',marginTop:18}}>
+        <img src="https://images.unsplash.com/photo-1503951914875-452162b0f3f1?w=900&auto=format&fit=crop" alt="Barbershop" style={{flex:1,minWidth:280,height:260,objectFit:'cover',borderRadius:20}}/>
+        <img src="https://images.unsplash.com/photo-1560066984-138dadb4c035?w=900&auto=format&fit=crop" alt="Salon" style={{flex:1,minWidth:280,height:260,objectFit:'cover',borderRadius:20}}/>
+      </div>
+
+      <h2 style={{textAlign:'center',fontSize:30,marginTop:38}}>Pricing</h2>
+      <div style={{display:'flex',gap:16,flexWrap:'wrap'}}>
+        {[['Growth',500,'Up to 3 staff'],['Pro',1000,'Unlimited staff']].map(([name,price,note])=>
+          <div key={name} className="card" style={{flex:1,minWidth:260,textAlign:'center',border:name==='Pro'?'2px solid #f59e0b':'1px solid #f1f5f9'}}>
+            <h3>{name}</h3><div style={{fontSize:36,fontWeight:900}}>Ksh {price.toLocaleString()}<span style={{fontSize:14,color:'#64748b'}}>/month</span></div>
+            <p style={{color:'#64748b'}}>{note}</p>
+            {['Bookings and clients','Payments and unpaid balance','WhatsApp reminders','Reports and commission'].map(f=><p key={f} style={{display:'flex',gap:8,justifyContent:'center'}}><Check size={18} color="#16a34a"/>{f}</p>)}
+            <Link to="/login" style={{display:'block',background:'#111827',color:'white',padding:13,borderRadius:12,fontWeight:900,textDecoration:'none',marginTop:12}}>Start {name}</Link>
+          </div>)}
+      </div>
+    </div>
+    <Footer/>
+  </div>
 }

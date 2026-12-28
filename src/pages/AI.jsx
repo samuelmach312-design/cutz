@@ -1,10 +1,10 @@
-import { useEffect, useState } from 'react'
+﻿import { useEffect, useState } from 'react'
 import { supabase } from '../supabaseClient'
 export default function AI() {
   const [bookings, setBookings] = useState([])
   const [payments, setPayments] = useState([])
   const [question, setQuestion] = useState('')
-  const [chat, setChat] = useState([{ role: 'ai', text: 'Sasa! Mimi ni SalonFlow AI 🤖 Uliza chochote kuhusu salon yako - kwa English, Kiswahili, ama Sheng. Eg: "Nime-make pesa ngapi leo?" / "Who is my best stylist?" / "Nipe advice ya ku-grow salon yangu"' }])
+  const [chat, setChat] = useState([{ role: 'ai', text: 'Sasa! Mimi ni Cutz AI ðŸ¤– Uliza chochote kuhusu biashara yako - kwa English, Kiswahili, ama Sheng. Eg: "Nime-make pesa ngapi leo?" / "Who is my best stylist?" / "Nipe advice ya ku-grow biashara yangu"' }])
   const [loading, setLoading] = useState(false)
   useEffect(() => {
     async function load() {
@@ -39,7 +39,7 @@ export default function AI() {
       const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-3.8-flash:generateContent?key=${apiKey}`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ contents: [{ parts: [{ text: `You are SalonFlow AI, a friendly salon business assistant for Kenyan salons in Chuka, Kangema, Nairobi.
+        body: JSON.stringify({ contents: [{ parts: [{ text: `You are Cutz AI, a friendly salon and barbershop business assistant for Kenyan salons and barbershops in Chuka, Kangema, Nairobi.
 
 LANGUAGE RULE - VERY IMPORTANT:
 - If user writes in Kiswahili, answer in Kiswahili.
@@ -63,22 +63,23 @@ User question: ${userQ}` }] }] })
   }
   return (
     <div>
-      <h1>🤖 SalonFlow AI - Sheng / Swahili / English</h1>
+      <h1>ðŸ¤– Cutz AI - Sheng / Swahili / English</h1>
       <div style={{ display: 'flex', flexDirection: 'column', gap: 10, marginTop: 16 }}>
         {chat.map((m, i) => (
-          <div key={i} style={{ alignSelf: m.role === 'user' ? 'flex-end' : 'flex-start', background: m.role === 'user' ? '#ec4899' : 'white', color: m.role === 'user' ? 'white' : '#1e293b', padding: '12px 16px', borderRadius: 16, maxWidth: '85%', lineHeight: 1.5, boxShadow: '0 1px 3px rgba(0,0,0,0.08)', whiteSpace: 'pre-wrap' }}>{m.text}</div>
+          <div key={i} style={{ alignSelf: m.role === 'user' ? 'flex-end' : 'flex-start', background: m.role === 'user' ? '#111827' : 'white', color: m.role === 'user' ? 'white' : '#1e293b', padding: '12px 16px', borderRadius: 16, maxWidth: '85%', lineHeight: 1.5, boxShadow: '0 1px 3px rgba(0,0,0,0.08)', whiteSpace: 'pre-wrap' }}>{m.text}</div>
         ))}
-        {loading && <div style={{ color: '#64748b' }}>AI inatype... ⏳</div>}
+        {loading && <div style={{ color: '#64748b' }}>AI inatype... â³</div>}
       </div>
       <form onSubmit={ask} style={{ display: 'flex', gap: 10, marginTop: 16 }}>
         <input className="input" placeholder="Uliza: Nime-make pesa ngapi leo? / Who is my best stylist?" value={question} onChange={e => setQuestion(e.target.value)} required />
         <button className="btn-primary">Send</button>
       </form>
       <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap', marginTop: 12 }}>
-        {['Nime-make pesa ngapi leo?', 'Who is my best stylist?', 'Niko na booking ngapi leo?', 'Nipe advice ya ku-grow salon yangu'].map(q => (
+        {['Nime-make pesa ngapi leo?', 'Who is my best stylist?', 'Niko na booking ngapi leo?', 'Nipe advice ya ku-grow biashara yangu'].map(q => (
           <button key={q} onClick={() => setQuestion(q)} style={{ background: 'white', border: '1px solid #e2e8f0', padding: '8px 12px', borderRadius: 20, cursor: 'pointer', fontSize: 13 }}>{q}</button>
         ))}
       </div>
     </div>
   )
 }
+

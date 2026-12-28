@@ -1,6 +1,6 @@
-{
-  "name": "SalonFlow - Salon & Barbershop Manager",
-  "short_name": "SalonFlow",
+﻿{
+  "name": "Cutz - Salon & Barbershop Manager",
+  "short_name": "Cutz",
   "start_url": "/",
   "display": "standalone",
   "background_color": "#000000",
