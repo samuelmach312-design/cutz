@@ -15,7 +15,7 @@ export default function Landing(){
     <div style={{minHeight:'88vh',backgroundImage:'linear-gradient(90deg,rgba(0,0,0,.88),rgba(0,0,0,.45)),url(https://images.unsplash.com/photo-1560066984-138dadb4c035?w=1600&auto=format&fit=crop)',backgroundSize:'cover',backgroundPosition:'center',color:'white',display:'flex',alignItems:'center'}}>
       <div style={{maxWidth:1100,margin:'0 auto',padding:'36px 22px',width:'100%'}}>
         <div style={{display:'flex',alignItems:'center',gap:12}}>
-          <span style={{background:'linear-gradient(135deg,#22c55e,#15803d)',color:'#111827',width:48,height:48,borderRadius:14,display:'flex',alignItems:'center',justifyContent:'center'}}><Scissors size={27}/></span>
+          <img src="/logo.png" alt="Cutz" style={{ width:64, height:64, objectFit:'contain', borderRadius:16 }} />
           <span><b style={{fontSize:24,letterSpacing:1}}>CUTZ</b><br/><span style={{color:'#4ade80',fontSize:13,fontWeight:700}}>Salon & Barbershop</span></span>
         </div>
         <h1 style={{fontSize:'clamp(38px,7vw,64px)',lineHeight:1.05,maxWidth:720,margin:'54px 0 16px'}}>Run your salon or barbershop from your phone.</h1>
@@ -55,4 +55,5 @@ export default function Landing(){
     <Footer/>
   </div>
 }
+
 

@@ -19,7 +19,7 @@ export default function Login(){
   return <div style={{minHeight:'100vh',backgroundImage:'linear-gradient(rgba(0,0,0,.72),rgba(0,0,0,.72)),url(https://images.unsplash.com/photo-1503951914875-452162b0f3f1?w=1400&auto=format&fit=crop)',backgroundSize:'cover',backgroundPosition:'center',display:'flex',alignItems:'center',justifyContent:'center',padding:18}}>
     <form onSubmit={submit} style={{background:'white',width:'100%',maxWidth:430,borderRadius:24,padding:28,boxShadow:'0 24px 60px rgba(0,0,0,.35)'}}>
       <div style={{textAlign:'center'}}>
-        <span style={{background:'linear-gradient(135deg,#22c55e,#15803d)',color:'#111827',width:64,height:64,borderRadius:18,display:'inline-flex',alignItems:'center',justifyContent:'center'}}><Scissors size={34}/></span>
+        <img src="/logo.png" alt="Cutz" style={{ width:64, height:64, objectFit:'contain', borderRadius:16 }} />
         <h1 style={{margin:'14px 0 4px'}}>CUTZ</h1>
         <p style={{color:'#64748b',margin:0}}>{isSignup?'Create your business account':'Login to your salon / barbershop'}</p>
       </div>
@@ -36,4 +36,5 @@ export default function Login(){
     </form>
   </div>
 }
+
 
