@@ -72,14 +72,14 @@ export default function Bookings() {
 
   return (
     <div>
-      <h1 style={{ display:'flex', gap:10, alignItems:'center' }}><CalendarDays color="#f59e0b"/> Bookings</h1>
+      <h1 style={{ display:'flex', gap:10, alignItems:'center' }}><CalendarDays color="#22c55e"/> Bookings</h1>
 
       <form onSubmit={addBooking} className="card" style={{ display:'flex', flexDirection:'column', gap:10 }}>
         <select style={input} value={form.client_id} onChange={e=>setForm({...form,client_id:e.target.value})} required>
           <option value="">Select Client</option>
           {clients.map(c=><option key={c.id} value={c.id}>{c.full_name} - {c.phone||''}</option>)}
         </select>
-        {clients.length===0 && <p style={{color:'#b45309',margin:0,fontSize:14}}>No clients yet. Add client first in Clients page.</p>}
+        {clients.length===0 && <p style={{color:'#15803d',margin:0,fontSize:14}}>No clients yet. Add client first in Clients page.</p>}
 
         <div style={{ display:'flex', gap:10, flexWrap:'wrap' }}>
           <select style={{...input,flex:1,minWidth:160}} value={form.service} onChange={e=>{
@@ -103,7 +103,7 @@ export default function Bookings() {
 
       <div style={{ display:'flex', gap:8, margin:'16px 0 10px', flexWrap:'wrap' }}>
         {[['today','Today'],['upcoming','Upcoming'],['all','All']].map(([v,l])=>(
-          <button key={v} onClick={()=>setFilter(v)} style={{ padding:'9px 16px', borderRadius:999, border:'none', fontWeight:800, cursor:'pointer', background:filter===v?'#f59e0b':'#e5e7eb', color:'#111827' }}>{l}</button>
+          <button key={v} onClick={()=>setFilter(v)} style={{ padding:'9px 16px', borderRadius:999, border:'none', fontWeight:800, cursor:'pointer', background:filter===v?'#22c55e':'#e5e7eb', color:'#111827' }}>{l}</button>
         ))}
       </div>
       <div style={{ position:'relative', marginBottom:12 }}>
@@ -134,3 +134,4 @@ export default function Bookings() {
     </div>
   )
 }
+

@@ -19,7 +19,7 @@ export default function Login(){
   return <div style={{minHeight:'100vh',backgroundImage:'linear-gradient(rgba(0,0,0,.72),rgba(0,0,0,.72)),url(https://images.unsplash.com/photo-1503951914875-452162b0f3f1?w=1400&auto=format&fit=crop)',backgroundSize:'cover',backgroundPosition:'center',display:'flex',alignItems:'center',justifyContent:'center',padding:18}}>
     <form onSubmit={submit} style={{background:'white',width:'100%',maxWidth:430,borderRadius:24,padding:28,boxShadow:'0 24px 60px rgba(0,0,0,.35)'}}>
       <div style={{textAlign:'center'}}>
-        <span style={{background:'linear-gradient(135deg,#f59e0b,#b45309)',color:'#111827',width:64,height:64,borderRadius:18,display:'inline-flex',alignItems:'center',justifyContent:'center'}}><Scissors size={34}/></span>
+        <span style={{background:'linear-gradient(135deg,#22c55e,#15803d)',color:'#111827',width:64,height:64,borderRadius:18,display:'inline-flex',alignItems:'center',justifyContent:'center'}}><Scissors size={34}/></span>
         <h1 style={{margin:'14px 0 4px'}}>CUTZ</h1>
         <p style={{color:'#64748b',margin:0}}>{isSignup?'Create your business account':'Login to your salon / barbershop'}</p>
       </div>
@@ -30,9 +30,10 @@ export default function Login(){
       <button disabled={loading} style={{width:'100%',marginTop:16,padding:14,border:'none',borderRadius:12,background:'#111827',color:'white',fontWeight:900,cursor:'pointer'}}>{loading?'Please wait...':isSignup?'Create Account':'Login'}</button>
       <p style={{textAlign:'center',color:'#64748b',fontSize:14}}>
         {isSignup?'Already have account? ':'New to Cutz? '}
-        <button type="button" onClick={()=>setIsSignup(!isSignup)} style={{border:'none',background:'none',color:'#b45309',fontWeight:900,cursor:'pointer'}}>{isSignup?'Login':'Create account'}</button>
+        <button type="button" onClick={()=>setIsSignup(!isSignup)} style={{border:'none',background:'none',color:'#15803d',fontWeight:900,cursor:'pointer'}}>{isSignup?'Login':'Create account'}</button>
       </p>
       <p style={{textAlign:'center'}}><Link to="/" style={{color:'#64748b',fontSize:14}}>Back to home</Link></p>
     </form>
   </div>
 }
+

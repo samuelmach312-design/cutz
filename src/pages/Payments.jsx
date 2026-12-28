@@ -43,7 +43,7 @@ export default function Payments(){
   const card={background:'white',padding:18,borderRadius:18,flex:1,minWidth:150,boxShadow:'0 4px 20px rgba(0,0,0,.06)'}
 
   return <div>
-    <h1 style={{display:'flex',gap:10,alignItems:'center'}}><CreditCard color="#f59e0b"/> Payments</h1>
+    <h1 style={{display:'flex',gap:10,alignItems:'center'}}><CreditCard color="#22c55e"/> Payments</h1>
     <div style={{display:'flex',gap:14,flexWrap:'wrap',marginBottom:16}}>
       <div style={card}><Banknote color="#16a34a"/><p style={{color:'#64748b',fontWeight:700,margin:'8px 0 4px'}}>Today</p><h2 style={{margin:0,color:'#16a34a'}}>Ksh {todayTotal.toLocaleString()}</h2></div>
       <div style={card}><Wallet color="#111827"/><p style={{color:'#64748b',fontWeight:700,margin:'8px 0 4px'}}>Total Collected</p><h2 style={{margin:0}}>Ksh {total.toLocaleString()}</h2></div>
@@ -73,3 +73,4 @@ export default function Payments(){
     </div>)}
   </div>
 }
+

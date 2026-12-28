@@ -77,7 +77,7 @@ export default function AI(){
 
   const quick=['Nime-make pesa ngapi leo?','Who is my best stylist?','Niko na booking ngapi leo?','Nani hajalipa?','Nipe advice ya ku-grow biashara yangu']
   return <div>
-    <h1 style={{display:'flex',gap:10,alignItems:'center'}}><Bot color="#f59e0b"/> Cutz AI</h1>
+    <h1 style={{display:'flex',gap:10,alignItems:'center'}}><Bot color="#22c55e"/> Cutz AI</h1>
     <p style={{color:'#64748b',fontSize:14}}>Sheng / Kiswahili / English · Pesa na booking answers ni instant</p>
     <div style={{display:'flex',flexDirection:'column',gap:10,marginTop:16}}>
       {chat.map((m,i)=><div key={i} style={{alignSelf:m.role==='user'?'flex-end':'flex-start',background:m.role==='user'?'#111827':'white',color:m.role==='user'?'white':'#1e293b',padding:'12px 16px',borderRadius:16,maxWidth:'85%',lineHeight:1.5,boxShadow:'0 1px 3px rgba(0,0,0,.08)',whiteSpace:'pre-wrap'}}>{m.text}</div>)}
@@ -93,6 +93,7 @@ export default function AI(){
     </form>
   </div>
 }
+
 
 
 

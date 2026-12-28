@@ -46,7 +46,7 @@ export default function Clients() {
   const btn={padding:'9px 13px',border:'none',borderRadius:10,fontWeight:800,display:'flex',gap:6,alignItems:'center',cursor:'pointer'}
 
   return <div>
-    <h1 style={{display:'flex',gap:10,alignItems:'center'}}><Users color="#f59e0b"/> Clients</h1>
+    <h1 style={{display:'flex',gap:10,alignItems:'center'}}><Users color="#22c55e"/> Clients</h1>
     <form onSubmit={save} className="card" style={{display:'flex',gap:10,flexWrap:'wrap'}}>
       <input style={input} placeholder="Full Name" value={form.full_name} onChange={e=>setForm({...form,full_name:e.target.value})} required/>
       <input style={input} placeholder="Phone 0712345678" value={form.phone} onChange={e=>setForm({...form,phone:e.target.value})} required/>
@@ -67,10 +67,11 @@ export default function Clients() {
         <div><b>{c.full_name}</b><div style={{color:'#64748b',fontSize:14}}>{c.phone} · {mine.length} visits{last?` · Last ${last}`:''}</div></div>
         <div style={{display:'flex',gap:8,flexWrap:'wrap'}}>
           <button onClick={()=>whatsapp(c)} style={{...btn,background:'#25D366',color:'white'}}><MessageCircle size={16}/> WhatsApp</button>
-          <button onClick={()=>{setEditing(c.id);setForm({full_name:c.full_name||'',phone:c.phone||''});window.scrollTo({top:0,behavior:'smooth'})}} style={{...btn,background:'#fef3c7',color:'#92400e'}}><Pencil size={16}/> Edit</button>
+          <button onClick={()=>{setEditing(c.id);setForm({full_name:c.full_name||'',phone:c.phone||''});window.scrollTo({top:0,behavior:'smooth'})}} style={{...btn,background:'#dcfce7',color:'#166534'}}><Pencil size={16}/> Edit</button>
           <button onClick={()=>del(c.id,c.full_name)} style={{...btn,background:'#fee2e2',color:'#b91c1c'}}><Trash2 size={16}/> Delete</button>
         </div>
       </div>
     })}
   </div>
 }
+

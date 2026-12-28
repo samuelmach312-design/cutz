@@ -24,15 +24,15 @@ export default function Profile(){
   const input={width:'100%',padding:12,border:'1px solid #e2e8f0',borderRadius:12,marginTop:6}
   const initial=(form.business||user?.email||'C').slice(0,1).toUpperCase()
   return <div>
-    <h1 style={{display:'flex',gap:10,alignItems:'center'}}><CircleUserRound color="#f59e0b"/> Profile</h1>
+    <h1 style={{display:'flex',gap:10,alignItems:'center'}}><CircleUserRound color="#22c55e"/> Profile</h1>
     <div className="card" style={{textAlign:'center'}}>
-      <div style={{width:84,height:84,background:'linear-gradient(135deg,#f59e0b,#b45309)',borderRadius:'50%',display:'flex',alignItems:'center',justifyContent:'center',fontSize:36,color:'#111827',margin:'0 auto 12px',fontWeight:900}}>{initial}</div>
+      <div style={{width:84,height:84,background:'linear-gradient(135deg,#22c55e,#15803d)',borderRadius:'50%',display:'flex',alignItems:'center',justifyContent:'center',fontSize:36,color:'#111827',margin:'0 auto 12px',fontWeight:900}}>{initial}</div>
       <h2 style={{margin:0}}>{form.business||'Your Business'}</h2>
       <p style={{color:'#64748b'}}>{form.type} · Cutz</p>
       <p>{user?.email}</p>
     </div>
     <div style={{display:'flex',gap:14,flexWrap:'wrap'}}>
-      <div className="card" style={{flex:1,minWidth:140}}><Users color="#f59e0b"/><p style={{color:'#64748b',fontWeight:700}}>Clients</p><h2 style={{margin:0}}>{stats.clients}</h2></div>
+      <div className="card" style={{flex:1,minWidth:140}}><Users color="#22c55e"/><p style={{color:'#64748b',fontWeight:700}}>Clients</p><h2 style={{margin:0}}>{stats.clients}</h2></div>
       <div className="card" style={{flex:1,minWidth:140}}><CalendarDays color="#2563eb"/><p style={{color:'#64748b',fontWeight:700}}>Bookings</p><h2 style={{margin:0}}>{stats.bookings}</h2></div>
       <div className="card" style={{flex:1,minWidth:140}}><Banknote color="#16a34a"/><p style={{color:'#64748b',fontWeight:700}}>Sales</p><h2 style={{margin:0}}>Ksh {stats.sales.toLocaleString()}</h2></div>
     </div>
@@ -60,8 +60,9 @@ export default function Profile(){
       <div style={{display:'flex',gap:10,alignItems:'center'}}><Mail size={18}/> {user?.email}</div>
       <div style={{display:'flex',gap:10,alignItems:'center'}}><MessageCircle size={18}/> Support: 0748440035</div>
       <div style={{display:'flex',gap:10,alignItems:'center'}}><CreditCard size={18}/> M-Pesa Till: 6880156</div>
-      <Link to="/pricing" style={{fontWeight:900,color:'#b45309'}}>View Pricing</Link>
+      <Link to="/pricing" style={{fontWeight:900,color:'#15803d'}}>View Pricing</Link>
     </div>
     <button onClick={logout} style={{marginTop:16,width:'100%',padding:14,background:'#ef4444',color:'white',border:'none',borderRadius:12,fontWeight:900,display:'flex',justifyContent:'center',gap:8,cursor:'pointer'}}><LogOut size={18}/> Logout</button>
   </div>
 }
+

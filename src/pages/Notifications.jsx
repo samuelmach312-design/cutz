@@ -15,12 +15,13 @@ export default function Notifications(){
     setItems(list)
   })()},[])
   return <div>
-    <h1 style={{display:'flex',gap:10,alignItems:'center'}}><Bell color="#f59e0b"/> Notifications</h1>
+    <h1 style={{display:'flex',gap:10,alignItems:'center'}}><Bell color="#22c55e"/> Notifications</h1>
     <div style={{display:'flex',flexDirection:'column',gap:10,marginTop:16}}>
       {items.map(n=>{const Icon=n.icon;return <div key={n.id} className="card" style={{display:'flex',justifyContent:'space-between',alignItems:'center',gap:12,margin:0}}>
-        <span style={{display:'flex',gap:10,alignItems:'center'}}><Icon color="#f59e0b"/>{n.text}</span>
+        <span style={{display:'flex',gap:10,alignItems:'center'}}><Icon color="#22c55e"/>{n.text}</span>
         <span style={{color:'#94a3b8',fontSize:12,whiteSpace:'nowrap'}}>{n.time}</span>
       </div>})}
     </div>
   </div>
 }
+

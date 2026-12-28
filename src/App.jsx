@@ -26,8 +26,8 @@ function TopBar() {
   return (
     <div style={{ width: '100%', background: '#0a0a0a', color: 'white', padding: '12px 16px', display: 'flex', alignItems: 'center', justifyContent: 'space-between', position: 'sticky', top: 0, zIndex: 90 }}>
       <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
-        <div style={{ width: 36, height: 36, background: 'linear-gradient(135deg,#f59e0b,#b45309)', color:'#111827', borderRadius: 10, display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: 18, fontWeight: 800 }}><Scissors size={20} strokeWidth={2.6} /></div>
-        <div><div style={{ fontSize: 18, fontWeight: 800, lineHeight: 1 }}>Cutz</div><div style={{ fontSize: 11, color: '#fbbf24' }}>Salon & Barbershop</div></div>
+        <div style={{ width: 36, height: 36, background: 'linear-gradient(135deg,#22c55e,#15803d)', color:'#111827', borderRadius: 10, display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: 18, fontWeight: 800 }}><Scissors size={20} strokeWidth={2.6} /></div>
+        <div><div style={{ fontSize: 18, fontWeight: 800, lineHeight: 1 }}>Cutz</div><div style={{ fontSize: 11, color: '#4ade80' }}>Salon & Barbershop</div></div>
       </div>
       <div style={{ display: 'flex', gap: 16, alignItems: 'center' }}>
         <Link to="/notifications" style={{ color:'white', display:'flex' }}><Bell size={23} /></Link>
@@ -84,6 +84,7 @@ function App() {
   )
 }
 export default App
+
 
 
 

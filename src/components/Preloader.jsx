@@ -1,13 +1,9 @@
-﻿import { Scissors } from 'lucide-react'
-export default function Preloader() {
+﻿export default function Preloader() {
   return (
-    <div style={{ position:'fixed', inset:0, background:'#0a0a0a', display:'flex', flexDirection:'column', alignItems:'center', justifyContent:'center', zIndex:9999 }}>
-      <div style={{ width:100, height:100, background:'linear-gradient(135deg,#f59e0b,#b45309)', borderRadius:26, display:'flex', alignItems:'center', justifyContent:'center', color:'#111827', animation:'pulseC 1.2s ease-in-out infinite', boxShadow:'0 0 60px rgba(245,158,11,.45)' }}>
-        <Scissors size={54} strokeWidth={2.4} />
-      </div>
-      <div style={{ color:'white', fontSize:30, fontWeight:900, marginTop:18, letterSpacing:1 }}>CUTZ</div>
-      <div style={{ color:'#9ca3af', fontSize:13, marginTop:6 }}>Salon & Barbershop Management</div>
-      <style>{`@keyframes pulseC { 0%,100% { transform:scale(1); } 50% { transform:scale(1.07); } }`}</style>
+    <div style={{ position:'fixed', inset:0, background:'#050505', display:'flex', flexDirection:'column', alignItems:'center', justifyContent:'center', zIndex:9999 }}>
+      <img src="/logo.png" alt="Cutz" style={{ width:190, height:190, objectFit:'contain', animation:'pulseCutz 1.2s ease-in-out infinite', filter:'drop-shadow(0 0 28px rgba(34,197,94,.75))' }} />
+      <div style={{ color:'#d1d5db', fontSize:13, marginTop:14, letterSpacing:2, fontWeight:700 }}>SALON & BARBERSHOP</div>
+      <style>{`@keyframes pulseCutz { 0%,100% { transform:scale(1); } 50% { transform:scale(1.06); } }`}</style>
     </div>
   )
 }

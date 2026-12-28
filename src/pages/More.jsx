@@ -9,12 +9,12 @@ export default function More(){
     ['Legal',[{to:'/privacy',icon:ShieldCheck,label:'Privacy Policy'},{to:'/terms',icon:FileText,label:'Terms of Service'},{to:'/refund',icon:RotateCcw,label:'Refund Policy'}]],
   ]
   return <div>
-    <h1 style={{display:'flex',gap:10,alignItems:'center'}}><LayoutGrid color="#f59e0b"/> More</h1>
+    <h1 style={{display:'flex',gap:10,alignItems:'center'}}><LayoutGrid color="#22c55e"/> More</h1>
     {sections.map(([title,links])=><div key={title}>
       <h3 style={{color:'#64748b',margin:'20px 0 10px'}}>{title}</h3>
       <div style={{display:'flex',flexDirection:'column',gap:10}}>
         {links.map(l=>{const Icon=l.icon;return <Link key={l.to} to={l.to} className="card" style={{display:'flex',gap:12,alignItems:'center',textDecoration:'none',color:'#111827',margin:0}}>
-          <span style={{background:'#fef3c7',padding:10,borderRadius:12,display:'flex'}}><Icon size={20} color="#b45309"/></span><b>{l.label}</b><ChevronRight style={{marginLeft:'auto',color:'#94a3b8'}}/>
+          <span style={{background:'#dcfce7',padding:10,borderRadius:12,display:'flex'}}><Icon size={20} color="#15803d"/></span><b>{l.label}</b><ChevronRight style={{marginLeft:'auto',color:'#94a3b8'}}/>
         </Link>})}
       </div>
     </div>)}
@@ -22,3 +22,4 @@ export default function More(){
     <div className="card" style={{marginTop:16,textAlign:'center',color:'#64748b',fontSize:13}}>Cutz · WhatsApp 0748440035 · Till 6880156</div>
   </div>
 }
+

@@ -43,21 +43,21 @@ export default function Dashboard() {
   return (
     <div>
       <div style={{ borderRadius:22, overflow:'hidden', position:'relative', minHeight:170, backgroundImage:'linear-gradient(90deg,rgba(0,0,0,.82),rgba(0,0,0,.35)),url(https://images.unsplash.com/photo-1503951914875-452162b0f3f1?w=1200&auto=format&fit=crop)', backgroundSize:'cover', backgroundPosition:'center', color:'white', padding:24, display:'flex', flexDirection:'column', justifyContent:'flex-end' }}>
-        <div style={{ fontSize:13, color:'#fbbf24', fontWeight:800, letterSpacing:1 }}>CUTZ DASHBOARD</div>
+        <div style={{ fontSize:13, color:'#4ade80', fontWeight:800, letterSpacing:1 }}>CUTZ DASHBOARD</div>
         <h1 style={{ margin:'4px 0', fontSize:30 }}>Today at your shop</h1>
         <div style={{ color:'#e5e7eb', fontSize:14 }}>{new Date().toLocaleDateString('en-KE',{ weekday:'long', day:'numeric', month:'long', year:'numeric' })}</div>
-        <Link to="/bookings" style={{ marginTop:14, alignSelf:'flex-start', background:'#f59e0b', color:'#111827', padding:'10px 16px', borderRadius:12, fontWeight:900, textDecoration:'none', display:'flex', gap:6, alignItems:'center' }}><Plus size={18}/> New Booking</Link>
+        <Link to="/bookings" style={{ marginTop:14, alignSelf:'flex-start', background:'#22c55e', color:'#111827', padding:'10px 16px', borderRadius:12, fontWeight:900, textDecoration:'none', display:'flex', gap:6, alignItems:'center' }}><Plus size={18}/> New Booking</Link>
       </div>
 
       <div style={{ display:'flex', gap:14, margin:'16px 0', flexWrap:'wrap' }}>
-        <div style={card}><CalendarDays color="#f59e0b"/><p style={label}>Today's Bookings</p><h2 style={{margin:0}}>{bookings.length}</h2></div>
+        <div style={card}><CalendarDays color="#22c55e"/><p style={label}>Today's Bookings</p><h2 style={{margin:0}}>{bookings.length}</h2></div>
         <div style={card}><Banknote color="#16a34a"/><p style={label}>Sales Today</p><h2 style={{margin:0,color:'#16a34a'}}>Ksh {todaySales.toLocaleString()}</h2></div>
         <div style={card}><Clock color="#2563eb"/><p style={label}>Expected Today</p><h2 style={{margin:0}}>Ksh {expectedToday.toLocaleString()}</h2></div>
         <div style={card}><Wallet color="#111827"/><p style={label}>Total Sales</p><h2 style={{margin:0}}>Ksh {totalSales.toLocaleString()}</h2></div>
       </div>
 
       <div className="card" style={{ display:'flex', alignItems:'center', gap:12, flexWrap:'wrap' }}>
-        <Percent color="#f59e0b"/>
+        <Percent color="#22c55e"/>
         <h3 style={{ margin:0 }}>Staff Commission</h3>
         <input type="number" min="0" max="100" value={commissionRate} onChange={e=>changeRate(e.target.value)} style={{ width:72, padding:'8px 10px', border:'1px solid #e2e8f0', borderRadius:10, fontWeight:800, textAlign:'center' }}/>
         <b>%</b><span style={{ fontSize:13, color:'#64748b' }}>of each staff member's sales, saved automatically</span>
@@ -81,3 +81,4 @@ export default function Dashboard() {
     </div>
   )
 }
+
